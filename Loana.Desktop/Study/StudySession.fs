@@ -1,6 +1,7 @@
 namespace Loana.Desktop.Study
 
 open System
+open System.Diagnostics
 open System.Drawing
 open Loana.Desktop.CLI
 
@@ -16,6 +17,8 @@ type StudySessionResult =
     member this.NotGood = this.Ok + this.Bad + this.Forgot
 
 type StudySession(state: StudySessionState) =
+
+    let start_time = Stopwatch.GetTimestamp()
 
     let draw_card (side: CardSide) : unit =
 
@@ -51,12 +54,18 @@ type StudySession(state: StudySessionState) =
         for l in state.Log do
             MenuRender.WriteLine(l)
 
+    let timer () : string =
+        let since_start = Stopwatch.GetElapsedTime(start_time)
+        sprintf "%.0fm%02is" since_start.TotalMinutes since_start.Seconds
+
     let draw_title () =
         MenuRender.Write(
-            $" Loana: {state.Title} ".PadRight(MenuRender.Width - 16),
+            $" Loana: {state.Title} ".PadRight(MenuRender.Width - 24),
             Color.White,
             Color.FromArgb(0xFF_303030)
         )
+
+        MenuRender.Write(timer().PadLeft(8), Color.White, Color.FromArgb(0xFF_303030))
 
         MenuRender.Write(
             (sprintf " % 2i cards left " (state.Cards.Remaining() + 1)),
