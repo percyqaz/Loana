@@ -163,6 +163,7 @@ type WordBank() =
         deduplicate_en.Clear()
 
     member this.RemoveError(error: WordlistError) : unit = ignore(errors.Remove(error))
+    member this.RemoveEntry(entry: WordlistEntry) : unit = ignore(entries.Remove(entry))
 
     member this.ReadFromStream(stream: Stream) : unit =
 

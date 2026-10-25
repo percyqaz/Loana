@@ -221,17 +221,37 @@ type BrowserCommands =
 
     [<Extension>]
     static member Delete(state: BrowserState) : unit =
+        let delete_word (entry: WordlistEntry option) =
+            match entry with
+            | None -> ()
+            | Some entry ->
+                state.Words.RemoveEntry(entry)
+                state.UIContext.StatusLine <- sprintf "Deleted '%O'" entry.Item
+
+        let delete_selected_from_tab (tab: Tab) : unit =
+            match tab with
+            | Wordlist w ->
+                delete_word(w.Selected)
+                w.Down()
+                state.Refresh()
+            | Wordlists _ -> ()
+
         if state.RightFocused then
             match state.RightPopup with
             | Errors tab ->
                 match tab.Selected with
                 | Some error ->
                     state.Words.RemoveError(error)
+                    tab.Down()
                     state.Refresh()
                 | None -> ()
-            | _ -> state.UIContext.StatusLine <- "Not supported"
+            | Search tab ->
+                delete_word(tab.Selected)
+                tab.Down()
+                state.Refresh()
+            | NoPopup -> delete_selected_from_tab(state.RightTab)
         else
-            state.UIContext.StatusLine <- "Not supported"
+            delete_selected_from_tab(state.LeftTab)
 
     [<Extension>]
     static member Reload(state: BrowserState) : unit =
