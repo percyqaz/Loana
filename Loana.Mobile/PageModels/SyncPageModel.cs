@@ -3,7 +3,7 @@ namespace Loana.Mobile.PageModels;
 public partial class SyncPageModel(LoanaRepository _loanaRepository) : ObservableObject
 {
     [ObservableProperty]
-    private string _address = "192.168.0.112";
+    private string _address = "192.168.56.1";
 
     [ObservableProperty]
     private string _status = "";
