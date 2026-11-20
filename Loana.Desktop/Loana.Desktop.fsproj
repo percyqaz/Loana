@@ -40,7 +40,7 @@
     <Compile Include="Quizzes\Shared.fs" />
     <Compile Include="Quizzes\Articles.fs" />
     <Compile Include="Quizzes\Pronouns.fs" />
-    <Compile Include="Quizzes\Quizzes.fs" />
+    <Compile Include="Quizzes\QuizScheduler.fs" />
     <Compile Include="Menu\MysteriousFlame.fs" />
     <Compile Include="Menu\MenuState.fs" />
     <Compile Include="Menu\MenuCommands.fs" />
