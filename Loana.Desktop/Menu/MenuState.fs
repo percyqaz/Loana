@@ -24,6 +24,7 @@ type MenuFilter =
             { Name = "None"; Apply = fun _ cards -> cards }
             { Name = "New words only"; Apply = (fun vocab cards -> vocab.FilterByTier(cards, 1, 1)) }
             { Name = "Unlocks only"; Apply = (fun vocab cards -> vocab.FilterByTier(cards, 2, 999)) }
+            { Name = "Below level 6"; Apply = (fun vocab cards -> vocab.FilterByLevel(cards, 0, 5)) }
         |]
 
 type MenuState =

@@ -149,7 +149,7 @@ type VocabDeck(scheduler: ReviewSchedule, words: WordBank) =
         |> Seq.where(fun card ->
             match scheduler.Get(card.Key) with
             | ValueSome data -> data.Level >= minlevel && data.Level <= maxlevel
-            | ValueNone -> false
+            | ValueNone -> minlevel <= 0
         )
 
     member this.Chores() : Chore seq =
