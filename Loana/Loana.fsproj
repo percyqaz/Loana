@@ -12,7 +12,7 @@
     <Compile Include="Language\Gender.fs" />
     <Compile Include="Language\Case.fs" />
     <Compile Include="Language\Person.fs" />
-    <Compile Include="Language\Vocab\Types.fs" />
+    <Compile Include="Language\Vocab\Knowledge.fs" />
     <Compile Include="Language\Vocab\Annotation.fs" />
     <Compile Include="Language\Vocab\Vocab.fs" />
     <Compile Include="Language\Vocab\Noun.fs" />
