@@ -37,7 +37,7 @@
     <Compile Include="Browser\BrowserView.fs" />
     <Compile Include="Quizzes\QuizSession.fs" />
     <Compile Include="Quizzes\AnnotationTreeRenderer.fs" />
-    <Compile Include="Quizzes\Shared.fs" />
+    <Compile Include="Quizzes\Quiz.fs" />
     <Compile Include="Quizzes\Articles.fs" />
     <Compile Include="Quizzes\Pronouns.fs" />
     <Compile Include="Quizzes\QuizScheduler.fs" />

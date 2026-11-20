@@ -2,6 +2,25 @@
 
 open Loana.Language
 
+[<AutoOpen>]
+module internal ArticleConstants =
+
+    let SPOON = Noun.FromString("Löffel = spoon :m plural Löffel = spoons")
+    let FORK = Noun.FromString("Gabel = fork :f plural Gabeln = forks")
+    let KNIFE = Noun.FromString("Messer = knife :n plural Messer = knives")
+
+    let NOUNS: Noun array =
+        [|
+            SPOON
+            FORK
+            KNIFE
+            SPOON.PluralForm.Value
+            FORK.PluralForm.Value
+            KNIFE.PluralForm.Value
+        |]
+
+    let KLEIN: Adjective = { Translation = Vocab.FromString("klein = small") }
+
 module Articles =
 
     let DEFINITE: Quiz =
