@@ -292,7 +292,7 @@ type ReviewSchedule(path: string) =
                 let existing = schedule_data.[key]
                 let incoming = other_data.[key]
 
-                if incoming.LastReviewed > existing.LastReviewed then
+                if (incoming.LastReviewed, incoming.Interval) > (existing.LastReviewed, existing.Interval) then
                     schedule_data.[key] <- incoming
                     updates <- updates + 1
             else
