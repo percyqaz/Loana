@@ -217,46 +217,70 @@ public class FlashcardView : ContentView
             CardType.RecallArticleDE x => x.noun.Guts.Gender,
             _ => throw new InvalidOperationException()
         };
-        if (gender?.IsMasculine == true)
+        if (gender is not null)
         {
+            if (gender.IsMasculine == true)
+            {
+                yield return new Label
+                {
+                    Text = "der",
+                    TextColor = GERMAN_NOTE,
+                    Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
+                };
+            }
+            if (gender.IsFeminine == true)
+            {
+                yield return new Label
+                {
+                    Text = "die",
+                    TextColor = GERMAN_NOTE,
+                    Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
+                };
+            }
+            if (gender.IsNeuter == true)
+            {
+                yield return new Label
+                {
+                    Text = "das",
+                    TextColor = GERMAN_NOTE,
+                    Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
+                };
+            }
+            if (gender.IsPlural == true)
+            {
+                yield return new Label
+                {
+                    Text = "die",
+                    TextColor = GERMAN_NOTE,
+                    Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
+                };
+            }
             yield return new Label
             {
-                Text = "der",
-                TextColor = GERMAN_NOTE,
+                Text = deutsch,
+                TextColor = revealed ? Color.FromInt(gender.Color.ToArgb()) : Color.FromArgb("#FFFFFF"),
                 Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
             };
         }
-        if (gender?.IsFeminine == true)
+        else
         {
-            yield return new Label
-            {
-                Text = "die",
-                TextColor = GERMAN_NOTE,
-                Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
-            };
+            foreach (var word in deutsch.Split(' ')) { yield return GermanWord(word); }
+            yield break;
         }
-        if (gender?.IsNeuter == true)
+    }
+
+    private static Label GermanWord(string word)
+    {
+        Case? c =
+            word.EndsWith("+A") ? Case.Accusative :
+            word.EndsWith("+D") ? Case.Dative :
+            word.EndsWith("+G") ? Case.Genitive :
+            word.EndsWith("+N") ? Case.Nominative :
+            null;
+        return new Label
         {
-            yield return new Label
-            {
-                Text = "das",
-                TextColor = GERMAN_NOTE,
-                Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
-            };
-        }
-        if (gender?.IsPlural == true)
-        {
-            yield return new Label
-            {
-                Text = "die",
-                TextColor = GERMAN_NOTE,
-                Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
-            };
-        }
-        yield return new Label
-        {
-            Text = deutsch,
-            TextColor = revealed && (gender is not null) ? Color.FromInt(gender!.Color.ToArgb()) : Color.FromArgb("#FFFFFF"),
+            Text = c is null ? word : word[..^2],
+            TextColor = c is null ? Color.FromArgb("#FFFFFF") : Color.FromInt(c.Color.ToArgb()),
             Padding = new Thickness(SPACE_SPACING, SPACE_SPACING)
         };
     }
