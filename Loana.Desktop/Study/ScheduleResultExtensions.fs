@@ -17,4 +17,4 @@ type ScheduleResultExtensions =
         + (sprintf " Level %i " result.NewLevel).ForeColor(ReviewData.LevelColors.[result.NewLevel])
         + $" Difficulty {result.Difficulty.ToString().PadRight(2)} "
             .ForeColor(if result.Difficulty >= 5 then Color.Red else Color.LightGray)
-        + $" Next review: {MenuRender.FormatInterval(result.Interval)} ".ForeColor(Color.LightGreen)
+        + $" Next review: {result.FormatInterval()} ".ForeColor(Color.LightGreen)

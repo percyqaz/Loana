@@ -43,13 +43,6 @@ type MenuRender =
     static member Pad(text: string) : string =
         text.PadLeft(MenuRender.Width / 2 + text.Length / 2).PadRight(MenuRender.Width)
 
-    static member FormatInterval(seconds: int64) : string =
-        let total_minutes = seconds / System.TimeSpan.SecondsPerMinute
-        let minutes = total_minutes % 60L
-        let hours = (total_minutes / 60L) % 24L
-        let days = (total_minutes / System.TimeSpan.MinutesPerDay)
-        if days > 0 then sprintf "%02id%02ih%02im" days hours minutes else sprintf "%02ih%02im" hours minutes
-
     static member Width = width
 
     static member UpdateWidth() : unit =

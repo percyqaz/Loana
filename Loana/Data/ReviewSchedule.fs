@@ -16,6 +16,16 @@ type ScheduleResult =
         Interval: int64
     }
 
+    static member FormatInterval(seconds: int64) : string =
+        let total_minutes = seconds / TimeSpan.SecondsPerMinute
+        let minutes = total_minutes % 60L
+        let hours = (total_minutes / 60L) % 24L
+        let days = (total_minutes / TimeSpan.MinutesPerDay)
+        if days > 0 then sprintf "%02id%02ih%02im" days hours minutes else sprintf "%02ih%02im" hours minutes
+
+    member this.FormatInterval() : string =
+        ScheduleResult.FormatInterval(this.Interval)
+
 [<RequireQualifiedAccess>]
 type ReviewEase =
     | Forgot

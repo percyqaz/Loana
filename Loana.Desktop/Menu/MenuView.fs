@@ -187,7 +187,7 @@ type MenuView(state: MenuState) =
                 MenuRender.Write(" DUE ".PadLeft(16), Color.Green, Color.FromArgb(0xFF_202020))
             else
                 MenuRender.Write(
-                    $" {MenuRender.FormatInterval(next_review - now)} ".PadLeft(16),
+                    $" {ScheduleResult.FormatInterval(next_review - now)} ".PadLeft(16),
                     Color.Yellow,
                     Color.FromArgb(0xFF_202020)
                 )

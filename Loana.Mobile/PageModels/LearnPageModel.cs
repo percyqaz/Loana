@@ -14,7 +14,8 @@ public class LearnPageModel : IStudyPageModel
     public override async Task SwipedLeft()
     {
         if (CurrentCard is null || !ShowBack) return;
-        _loanaRepository.Scheduler.Learn(CurrentCard);
+        var result = _loanaRepository.Scheduler.Learn(CurrentCard);
+        await AppShell.DisplayToastAsync($"Learnt / {result.FormatInterval()}");
         NextCard();
     }
 
@@ -22,6 +23,7 @@ public class LearnPageModel : IStudyPageModel
     {
         if (CurrentCard is null || !ShowBack) return;
         Cards.Add(CurrentCard);
+        await AppShell.DisplayToastAsync($"Ok!");
         NextCard();
     }
 
@@ -29,6 +31,7 @@ public class LearnPageModel : IStudyPageModel
     {
         if (CurrentCard is null || !ShowBack) return;
         Cards.Insert(Math.Min(Cards.Count, 4), CurrentCard);
+        await AppShell.DisplayToastAsync($"Bad!");
         NextCard();
     }
 
@@ -36,6 +39,7 @@ public class LearnPageModel : IStudyPageModel
     {
         if (CurrentCard is null || !ShowBack) return;
         _loanaRepository.Scheduler.Bury(CurrentCard.Key);
+        await AppShell.DisplayToastAsync($"Buried!");
         NextCard();
     }
 }

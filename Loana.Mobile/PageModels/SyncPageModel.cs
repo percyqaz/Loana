@@ -5,31 +5,26 @@ public partial class SyncPageModel(LoanaRepository _loanaRepository) : Observabl
     [ObservableProperty]
     private string _address = "192.168.56.1";
 
-    [ObservableProperty]
-    private string _status = "";
-
     [RelayCommand]
     private async Task SyncProgress()
     {
         if (Address == "") return;
-        Status = "";
         _loanaRepository.SyncProgress(Address);
-        Status = "Synced progress!";
+        await AppShell.DisplayToastAsync("Synced progress!");
     }
 
     [RelayCommand]
     private async Task DownloadWords()
     {
         if (Address == "") return;
-        Status = "";
         _loanaRepository.DownloadWords(Address);
-        Status = "Downloaded wordlists!";
+        await AppShell.DisplayToastAsync("Downloaded wordlists!");
     }
 
     [RelayCommand]
     private async Task Reset()
     {
         _loanaRepository.Scheduler.Clear();
-        Status = "Reset data!";
+        await AppShell.DisplayToastAsync("Reset data!");
     }
 }

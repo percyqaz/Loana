@@ -96,7 +96,6 @@ type MenuCommands =
                 |> Seq.truncate(5)
                 |> Array.ofSeq
 
-
             if verbs_to_review.Length > 0 then
                 let session =
                     StudySession(
@@ -354,7 +353,7 @@ type MenuCommands =
                     )
 
                     MenuRender.Write(
-                        $" {MenuRender.FormatInterval(now - data.LastReviewed)} ago ",
+                        $" {ScheduleResult.FormatInterval(now - data.LastReviewed)} ago ",
                         Color.LightGray,
                         Color.FromArgb(0xFF_202020)
                     )

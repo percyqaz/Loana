@@ -14,28 +14,32 @@ public partial class ReviewPageModel : IStudyPageModel
     public override async Task SwipedLeft()
     {
         if (CurrentCard is null || !ShowBack) return;
-        _loanaRepository.Scheduler.Promote(CurrentCard);
+        var result = _loanaRepository.Scheduler.Promote(CurrentCard);
+        await AppShell.DisplayToastAsync($"Good / {result.First().FormatInterval()}");
         NextCard();
     }
 
     public override async Task SwipedDown()
     {
         if (CurrentCard is null || !ShowBack) return;
-        _loanaRepository.Scheduler.Keep(CurrentCard);
+        var result = _loanaRepository.Scheduler.Keep(CurrentCard);
+        await AppShell.DisplayToastAsync($"Ok / {result.First().FormatInterval()}");
         NextCard();
     }
 
     public override async Task SwipedRight()
     {
         if (CurrentCard is null || !ShowBack) return;
-        _loanaRepository.Scheduler.Demote(CurrentCard);
+        var result = _loanaRepository.Scheduler.Demote(CurrentCard);
+        await AppShell.DisplayToastAsync($"Bad / {result.FormatInterval()}");
         NextCard();
     }
 
     public override async Task SwipedUp()
     {
         if (CurrentCard is null || !ShowBack) return;
-        _loanaRepository.Scheduler.Forget(CurrentCard);
+        var result = _loanaRepository.Scheduler.Forget(CurrentCard);
+        await AppShell.DisplayToastAsync($"Forgot / {result.FormatInterval()}");
         NextCard();
     }
 }
